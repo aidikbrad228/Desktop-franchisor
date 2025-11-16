@@ -1,0 +1,197 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FranchaisorDesktop.Views.MachinesView">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="25" Spacing="20">
+            
+            <!-- Заголовок и фильтры -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20">
+                <StackPanel Spacing="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0" 
+                                  Text="📊 МОНИТОР ТОРГОВЫХ АППАРАТОВ" 
+                                  FontSize="20" 
+                                  Foreground="#2c3e50"
+                                  FontWeight="Bold"
+                                  VerticalAlignment="Center"/>
+                        
+                        <!-- Статистика -->
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12">
+                            <Border Background="#f8f9fa" CornerRadius="8" Padding="12,8" BorderBrush="#e1e5e9" BorderThickness="1">
+                                <TextBlock x:Name="TotalMachinesText" Text="Итого автоматов: 37" FontSize="12" Foreground="#666"/>
+                            </Border>
+                            <Border Background="#f8f9fa" CornerRadius="8" Padding="12,8" BorderBrush="#e1e5e9" BorderThickness="1">
+                                <TextBlock x:Name="TotalMoneyText" Text="Денег в аппаратах: 45,230 ₽" FontSize="12" Foreground="#27ae60"/>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <!-- Фильтры -->
+                    <Grid Margin="0,10,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <!-- Фильтр по статусу -->
+                        <StackPanel Grid.Column="0" Spacing="5">
+                            <TextBlock Text="Общее состояние" FontSize="12" Foreground="#666"/>
+                            <ComboBox x:Name="StatusFilter" SelectedIndex="0"
+                                     Background="White" 
+                                     BorderBrush="#e1e5e9" 
+                                     Foreground="#2c3e50"
+                                     BorderThickness="1" 
+                                     CornerRadius="6"
+                                     Height="35">
+                                <ComboBoxItem Content="Все статусы"/>
+                                <ComboBoxItem Content="🟢 Работает"/>
+                                <ComboBoxItem Content="🔴 Не работает"/>
+                                <ComboBoxItem Content="🟡 На обслуживании"/>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        <!-- Фильтр по типу подключения -->
+                        <StackPanel Grid.Column="2" Spacing="5">
+                            <TextBlock Text="Тип подключения" FontSize="12" Foreground="#666"/>
+                            <ComboBox x:Name="ConnectionFilter" SelectedIndex="0"
+                                     Background="White" 
+                                     BorderBrush="#e1e5e9" 
+                                     Foreground="#2c3e50"
+                                     BorderThickness="1" 
+                                     CornerRadius="6"
+                                     Height="35">
+                                <ComboBoxItem Content="Все типы"/>
+                                <ComboBoxItem Content="📶 4G"/>
+                                <ComboBoxItem Content="🌐 Ethernet"/>
+                                <ComboBoxItem Content="📡 Wi-Fi"/>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        <!-- Фильтр по дополнительным статусам -->
+                        <StackPanel Grid.Column="4" Spacing="5">
+                            <TextBlock Text="Дополнительные статусы" FontSize="12" Foreground="#666"/>
+                            <ComboBox x:Name="AdditionalStatusFilter" SelectedIndex="0"
+                                     Background="White" 
+                                     BorderBrush="#e1e5e9" 
+                                     Foreground="#2c3e50"
+                                     BorderThickness="1" 
+                                     CornerRadius="6"
+                                     Height="35">
+                                <ComboBoxItem Content="Все статусы"/>
+                                <ComboBoxItem Content="Низкий запас"/>
+                                <ComboBoxItem Content="Требует обслуживания"/>
+                                <ComboBoxItem Content="Ошибка оплаты"/>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        <!-- Кнопки фильтров -->
+                        <StackPanel Grid.Column="6" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+                            <Button Content="ПРИМЕНИТЬ" 
+                                   Background="#3498db" 
+                                   Foreground="White"
+                                   Padding="15,8"
+                                   Height="35"
+                                   CornerRadius="6"
+                                   FontWeight="SemiBold"
+                                   Click="ApplyFilter_Click"/>
+                            <Button Content="СБРОСИТЬ" 
+                                   Background="#95a5a6" 
+                                   Foreground="White"
+                                   Padding="15,8"
+                                   Height="35"
+                                   CornerRadius="6"
+                                   FontWeight="SemiBold"
+                                   Click="ResetFilter_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Статистика в карточках -->
+            <Grid ColumnDefinitions="1*,1*,1*,1*" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                
+                <Border Grid.Column="0" Background="White" CornerRadius="10" BorderBrush="#e1e5e9" BorderThickness="1">
+                    <StackPanel Margin="20" HorizontalAlignment="Center">
+                        <TextBlock Text="Всего аппаратов" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="TotalCountText" Text="37" FontSize="22" FontWeight="Bold" Foreground="#2c3e50" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                
+                <Border Grid.Column="2" Background="White" CornerRadius="10" BorderBrush="#e1e5e9" BorderThickness="1">
+                    <StackPanel Margin="20" HorizontalAlignment="Center">
+                        <TextBlock Text="Денег в аппаратах" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="MoneyCountText" Text="45,230 ₽" FontSize="18" FontWeight="Bold" Foreground="#27ae60" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                
+                <Border Grid.Column="4" Background="White" CornerRadius="10" BorderBrush="#e1e5e9" BorderThickness="1">
+                    <StackPanel Margin="20" HorizontalAlignment="Center">
+                        <TextBlock Text="Работают" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="WorkingCountText" Text="32" FontSize="18" FontWeight="Bold" Foreground="#27ae60" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+                
+                <Border Grid.Column="6" Background="White" CornerRadius="10" BorderBrush="#e1e5e9" BorderThickness="1">
+                    <StackPanel Margin="20" HorizontalAlignment="Center">
+                        <TextBlock Text="Не работают" FontSize="12" Foreground="#666"/>
+                        <TextBlock x:Name="BrokenCountText" Text="5" FontSize="18" FontWeight="Bold" Foreground="#e74c3c" Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Таблица аппаратов -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Заголовки таблицы -->
+                    <Border Background="#f8f9fa" BorderBrush="#e1e5e9" BorderThickness="0,0,0,1" Padding="18" Grid.Row="0">
+                        <Grid ColumnDefinitions="80,150,200,120,100,120,100,60">
+                            <TextBlock Grid.Column="0" Text="ID" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                            <TextBlock Grid.Column="1" Text="Название" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                            <TextBlock Grid.Column="2" Text="Местоположение" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                            <TextBlock Grid.Column="3" Text="Модель" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                            <TextBlock Grid.Column="4" Text="Статус" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                            <TextBlock Grid.Column="5" Text="Доход" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                            <TextBlock Grid.Column="6" Text="Связь" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                            <TextBlock Grid.Column="7" Text="" FontWeight="SemiBold" Foreground="#2c3e50"/>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Данные таблицы -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="400">
+                        <StackPanel x:Name="MachinesContainer" Spacing="0">
+                            
+                            <!-- Данные будут добавляться динамически -->
+                            
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

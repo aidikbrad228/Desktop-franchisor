@@ -1,0 +1,221 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FranchaisorDesktop.Views.AddMachineView">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="32" Spacing="24" MaxWidth="600">
+            
+            <!-- Заголовок -->
+            <TextBlock Text="📦 ДОБАВЛЕНИЕ ТОРГОВОГО АППАРАТА" 
+                      FontSize="24" Foreground="#1a1d21"/>
+            
+            <!-- Форма -->
+            <Border Background="#ffffff" CornerRadius="12" 
+                    BorderBrush="#e1e5e9" BorderThickness="1" Padding="32">
+                <Grid ColumnDefinitions="150*,200*" 
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+                    
+                    <!-- Основная информация -->
+                    <TextBlock Text="Основная информация" Grid.Row="0" Grid.ColumnSpan="2" 
+                              FontSize="16" Foreground="#1a1d21" Margin="0,0,0,20"/>
+                    
+                    <!-- Местоположение -->
+                    <TextBlock Text="Местоположение *" Grid.Row="1" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="LocationInput" Grid.Row="1" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="ТЦ Мега, 1 этаж" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Название аппарата -->
+                    <TextBlock Text="Название аппарата *" Grid.Row="2" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="NameInput" Grid.Row="2" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="TA-001" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Модель аппарата -->
+                    <TextBlock Text="Модель аппарата *" Grid.Row="3" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <ComboBox x:Name="ModelInput" Grid.Row="3" Grid.Column="1" Margin="0,0,0,12"
+                             SelectedIndex="0" Background="White" Height="35"
+                             BorderBrush="#e1e5e9" Foreground="#1a1d21">
+                        <ComboBoxItem Content="Vendo 450"/>
+                        <ComboBoxItem Content="Samsung VM"/>
+                        <ComboBoxItem Content="Royal 300"/>
+                    </ComboBox>
+                    
+                    <!-- Тип аппарата -->
+                    <TextBlock Text="Тип аппарата *" Grid.Row="4" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <ComboBox x:Name="TypeInput" Grid.Row="4" Grid.Column="1" Margin="0,0,0,20"
+                             SelectedIndex="0" Background="White" Height="35"
+                             BorderBrush="#e1e5e9" Foreground="#1a1d21">
+                        <ComboBoxItem Content="С оплатой картой"/>
+                        <ComboBoxItem Content="С оплатой наличными"/>
+                        <ComboBoxItem Content="Два вида оплаты"/>
+                    </ComboBox>
+                    
+                    <!-- Техническая информация -->
+                    <TextBlock Text="Техническая информация" Grid.Row="5" Grid.ColumnSpan="2" 
+                              FontSize="16" Foreground="#1a1d21" Margin="0,0,0,20"/>
+                    
+                    <!-- Серийный номер -->
+                    <TextBlock Text="Серийный номер *" Grid.Row="6" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="SerialNumberInput" Grid.Row="6" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="SN123456789" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Инвентарный номер -->
+                    <TextBlock Text="Инвентарный номер *" Grid.Row="7" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="InventoryNumberInput" Grid.Row="7" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="INV001" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Фирма-изготовитель -->
+                    <TextBlock Text="Фирма-изготовитель" Grid.Row="8" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="ManufacturerInput" Grid.Row="8" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="Vendo Systems" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Страна производства -->
+                    <TextBlock Text="Страна производства" Grid.Row="9" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <ComboBox x:Name="CountryInput" Grid.Row="9" Grid.Column="1" Margin="0,0,0,12"
+                             SelectedIndex="0" Background="White" Height="35"
+                             BorderBrush="#e1e5e9" Foreground="#1a1d21">
+                        <ComboBoxItem Content="Россия"/>
+                        <ComboBoxItem Content="Китай"/>
+                        <ComboBoxItem Content="США"/>
+                        <ComboBoxItem Content="Германия"/>
+                    </ComboBox>
+                    
+                    <!-- Даты -->
+                    <TextBlock Text="Даты" Grid.Row="10" Grid.ColumnSpan="2" 
+                              FontSize="16" Foreground="#1a1d21" Margin="0,20,0,20"/>
+                    
+                    <!-- Дата изготовления -->
+                    <TextBlock Text="Дата изготовления *" Grid.Row="11" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="ManufactureDateInput" Grid.Row="11" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="ДД.ММ.ГГГГ" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Дата ввода в эксплуатацию -->
+                    <TextBlock Text="Дата ввода в эксплуатацию *" Grid.Row="12" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="CommissioningDateInput" Grid.Row="12" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="ДД.ММ.ГГГГ" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Дата последней поверки -->
+                    <TextBlock Text="Дата последней поверки" Grid.Row="13" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="LastVerificationDateInput" Grid.Row="13" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="ДД.ММ.ГГГГ" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Межповерочный интервал -->
+                    <TextBlock Text="Межповерочный интервал (месяцы)" Grid.Row="14" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="VerificationIntervalInput" Grid.Row="14" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="12" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Дата инвентаризации -->
+                    <TextBlock Text="Дата инвентаризации" Grid.Row="15" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="InventoryDateInput" Grid.Row="15" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="ДД.ММ.ГГГГ" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Ресурс и обслуживание -->
+                    <TextBlock Text="Ресурс и обслуживание" Grid.Row="16" Grid.ColumnSpan="2" 
+                              FontSize="16" Foreground="#1a1d21" Margin="0,20,0,20"/>
+                    
+                    <!-- Ресурс ТА в часах -->
+                    <TextBlock Text="Ресурс ТА в часах *" Grid.Row="17" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="ResourceHoursInput" Grid.Row="17" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="10000" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Время обслуживания -->
+                    <TextBlock Text="Время обслуживания (часы)" Grid.Row="18" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="ServiceTimeInput" Grid.Row="18" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="2" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Дата следующего ремонта -->
+                    <TextBlock Text="Дата следующего ремонта" Grid.Row="19" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="NextRepairDateInput" Grid.Row="19" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="ДД.ММ.ГГГГ" Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Сотрудник поверки -->
+                    <TextBlock Text="Сотрудник последней поверки" Grid.Row="20" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <TextBox x:Name="VerificationEmployeeInput" Grid.Row="20" Grid.Column="1" Margin="0,0,0,12"
+                            Watermark="Иванов И.И." Background="White" Height="35"
+                            BorderBrush="#e1e5e9" Foreground="#1a1d21"/>
+                    
+                    <!-- Статус -->
+                    <TextBlock Text="Статус *" Grid.Row="21" Grid.Column="0" 
+                              VerticalAlignment="Center" Margin="0,0,16,12"
+                              FontSize="13" Foreground="#5d6d7e"/>
+                    <ComboBox x:Name="StatusInput" Grid.Row="21" Grid.Column="1" Margin="0,0,0,20"
+                             SelectedIndex="0" Background="White" Height="35"
+                             BorderBrush="#e1e5e9" Foreground="#1a1d21">
+                        <ComboBoxItem Content="Работает"/>
+                        <ComboBoxItem Content="Вышел из строя"/>
+                        <ComboBoxItem Content="В ремонте/на обслуживании"/>
+                    </ComboBox>
+                    
+                    <!-- Кнопки -->
+                    <StackPanel Grid.Row="22" Grid.ColumnSpan="2" 
+                               Orientation="Horizontal" HorizontalAlignment="Right" 
+                               Spacing="12" Margin="0,24,0,0">
+                        <Button x:Name="CancelButton" Content="Отмена" 
+                               Background="Transparent" Foreground="#5d6d7e"
+                               Padding="20,10" CornerRadius="6"
+                               BorderThickness="1" BorderBrush="#e1e5e9"
+                               Click="CancelButton_Click"/>
+                        <Button x:Name="SaveButton" Content="Сохранить" 
+                               Background="#0066ff" Foreground="White"
+                               Padding="20,10" CornerRadius="6"
+                               Click="SaveButton_Click"/>
+                    </StackPanel>
+                    
+                    <!-- Сообщение об ошибке -->
+                    <TextBlock x:Name="ErrorText" Grid.Row="23" Grid.ColumnSpan="2"
+                              Foreground="#e74c3c" FontSize="12" 
+                              TextWrapping="Wrap" Margin="0,10,0,0"
+                              IsVisible="False"/>
+                    
+                </Grid>
+            </Border>
+            
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

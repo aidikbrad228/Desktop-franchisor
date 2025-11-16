@@ -1,0 +1,169 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:system="clr-namespace:System;assembly=System.Runtime"
+             x:Class="FranchaisorDesktop.Views.ReportsView">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="25">
+            
+            <!-- Заголовок -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20" Margin="0,0,0,20">
+                <TextBlock Text="📊 ДЕТАЛЬНЫЕ ОТЧЕТЫ И АНАЛИТИКА" 
+                          FontSize="20" 
+                          Foreground="#2c3e50"
+                          FontWeight="Bold"
+                          VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Фильтры -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="Фильтры отчетов" FontSize="16" Foreground="#2c3e50" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                    
+                    <Grid ColumnDefinitions="*,*,*,Auto" VerticalAlignment="Center">
+                        <!-- Период -->
+                        <StackPanel Grid.Column="0" Margin="0,0,15,0">
+                            <TextBlock Text="Период" FontSize="12" Foreground="#666" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="PeriodComboBox" SelectedIndex="0"
+                                     Background="White" BorderBrush="#e1e5e9" Height="35">
+                                <ComboBoxItem Content="Последние 10 дней"/>
+                                <ComboBoxItem Content="Текущий месяц"/>
+                                <ComboBoxItem Content="Прошлый месяц"/>
+                                <ComboBoxItem Content="Произвольный период"/>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        <!-- Тип отчета -->
+                        <StackPanel Grid.Column="1" Margin="0,0,15,0">
+                            <TextBlock Text="Тип отчета" FontSize="12" Foreground="#666" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="ReportTypeComboBox" SelectedIndex="0"
+                                     Background="White" BorderBrush="#e1e5e9" Height="35">
+                                <ComboBoxItem Content="По продажам"/>
+                                <ComboBoxItem Content="По товарам"/>
+                                <ComboBoxItem Content="По аппаратам"/>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        <!-- Группировка -->
+                        <StackPanel Grid.Column="2" Margin="0,0,15,0">
+                            <TextBlock Text="Группировка" FontSize="12" Foreground="#666" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="GroupByComboBox" SelectedIndex="0"
+                                     Background="White" BorderBrush="#e1e5e9" Height="35">
+                                <ComboBoxItem Content="По дням"/>
+                                <ComboBoxItem Content="По неделям"/>
+                                <ComboBoxItem Content="По месяцам"/>
+                            </ComboBox>
+                        </StackPanel>
+                        
+                        <!-- Кнопка применения -->
+                        <Button Grid.Column="3" Content="Применить фильтры" 
+                               Background="#3498db" Foreground="White" 
+                               Height="35" Padding="20,0" VerticalAlignment="Bottom"
+                               Click="ApplyFilters_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Статистика -->
+            <Grid ColumnDefinitions="*,*,*,*" Margin="0,0,0,20">
+                <!-- Общие продажи -->
+                <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20" Margin="0,0,15,0">
+                    <StackPanel>
+                        <TextBlock Text="💰 ОБЩИЕ ПРОДАЖИ" FontSize="12" Foreground="#7f8c8d" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="TotalSalesText" Text="25,430 ₽" FontSize="24" Foreground="#2c3e50" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock Text="+12% за период" FontSize="11" Foreground="#27ae60"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Количество продаж -->
+                <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20" Margin="0,0,15,0">
+                    <StackPanel>
+                        <TextBlock Text="📈 КОЛИЧЕСТВО ПРОДАЖ" FontSize="12" Foreground="#7f8c8d" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="SalesCountText" Text="347" FontSize="24" Foreground="#2c3e50" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock Text="+8% за период" FontSize="11" Foreground="#27ae60"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Средний чек -->
+                <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20" Margin="0,0,15,0">
+                    <StackPanel>
+                        <TextBlock Text="📊 СРЕДНИЙ ЧЕК" FontSize="12" Foreground="#7f8c8d" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="AverageCheckText" Text="73.28 ₽" FontSize="24" Foreground="#2c3e50" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock Text="+4% за период" FontSize="11" Foreground="#27ae60"/>
+                    </StackPanel>
+                </Border>
+                
+                <!-- Активных аппаратов -->
+                <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20">
+                    <StackPanel>
+                        <TextBlock Text="⚙️ АКТИВНЫХ АППАРАТОВ" FontSize="12" Foreground="#7f8c8d" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="ActiveMachinesText" Text="24/30" FontSize="24" Foreground="#2c3e50" FontWeight="Bold" Margin="0,0,0,5"/>
+                        <TextBlock Text="80% сети" FontSize="11" Foreground="#e67e22"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- График продаж -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock Text="📈 ДИНАМИКА ПРОДАЖ ЗА ПОСЛЕДНИЕ 10 ДНЕЙ" 
+                              FontSize="16" Foreground="#2c3e50" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                    
+                    <!-- ПРОСТОЙ ГРАФИК НА ОСНОВЕ Avalonia -->
+                    <Border Background="#f8f9fa" Height="300" CornerRadius="8" BorderBrush="#e1e5e9" BorderThickness="1" Margin="0,0,0,15">
+                        <Canvas x:Name="ChartCanvas" Background="Transparent">
+                            <!-- Ось X -->
+                            <Line x:Name="XAxis" Stroke="#bdc3c7" StrokeThickness="2" StartPoint="50,250" EndPoint="650,250"/>
+                            
+                            <!-- Ось Y -->
+                            <Line x:Name="YAxis" Stroke="#bdc3c7" StrokeThickness="2" StartPoint="50,50" EndPoint="50,250"/>
+                            
+                            <!-- Подписи осей -->
+                            <TextBlock Text="Дата" Foreground="#7f8c8d" FontSize="11" Canvas.Left="350" Canvas.Top="265"/>
+                            <TextBlock Text="Сумма (руб)" Foreground="#7f8c8d" FontSize="11" Canvas.Left="5" Canvas.Top="150" RenderTransformOrigin="0.5,0.5">
+                                <TextBlock.RenderTransform>
+                                    <RotateTransform Angle="-90"/>
+                                </TextBlock.RenderTransform>
+                            </TextBlock>
+                            
+                            <!-- Линия графика -->
+                            <Polyline x:Name="SalesLine" Stroke="#3498db" StrokeThickness="3" Points=""/>
+                        </Canvas>
+                    </Border>
+                    
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="📥 Экспорт в CSV" 
+                               Background="#27ae60" Foreground="White" 
+                               Padding="15,8" CornerRadius="6" FontSize="12" Margin="0,0,10,0"
+                               Click="ExportChartToCsv_Click"/>
+                        <Button Content="🖨️ Печать отчета" 
+                               Background="#3498db" Foreground="White" 
+                               Padding="15,8" CornerRadius="6" FontSize="12"
+                               Click="PrintReport_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Популярные товары -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="🏆 ПОПУЛЯРНЫЕ ТОВАРЫ" 
+                              FontSize="16" Foreground="#2c3e50" FontWeight="SemiBold" Margin="0,0,0,15"/>
+                    
+                    <Grid ColumnDefinitions="Auto,*,100,100,100" Margin="0,0,0,10">
+                        <TextBlock Grid.Column="0" Text="#" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold" Width="40"/>
+                        <TextBlock Grid.Column="1" Text="Название товара" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                        <TextBlock Grid.Column="2" Text="Продажи" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="3" Text="Выручка" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="4" Text="Доля" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                    </Grid>
+                    
+                    <StackPanel x:Name="TopProductsContainer">
+                        <!-- Данные будут добавляться динамически -->
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

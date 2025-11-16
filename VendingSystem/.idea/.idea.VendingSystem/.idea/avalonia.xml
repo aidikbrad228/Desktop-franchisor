@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="FranchaisorDesktop/App.axaml" value="FranchaisorDesktop/FranchaisorDesktop.csproj" />
+        <entry key="FranchaisorDesktop/Views/AddMachineView.axaml" value="FranchaisorDesktop/FranchaisorDesktop.csproj" />
+        <entry key="FranchaisorDesktop/Views/AdminView.axaml" value="FranchaisorDesktop/FranchaisorDesktop.csproj" />
+        <entry key="FranchaisorDesktop/Views/DashboardView.axaml" value="FranchaisorDesktop/FranchaisorDesktop.csproj" />
+        <entry key="FranchaisorDesktop/Views/MachinesView.axaml" value="FranchaisorDesktop/FranchaisorDesktop.csproj" />
+        <entry key="FranchaisorDesktop/Views/MainWindow.axaml" value="FranchaisorDesktop/FranchaisorDesktop.csproj" />
+        <entry key="FranchaisorDesktop/Views/ReportsView.axaml" value="FranchaisorDesktop/FranchaisorDesktop.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

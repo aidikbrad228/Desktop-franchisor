@@ -1,0 +1,238 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FranchaisorDesktop.Views.AdminView">
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="25" Spacing="20">
+            
+            <!-- Заголовок и кнопки -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Column="0" 
+                              Text="⚙️ АДМИНИСТРИРОВАНИЕ АППАРАТОВ" 
+                              FontSize="20" 
+                              Foreground="#2c3e50"
+                              FontWeight="Bold"
+                              VerticalAlignment="Center"/>
+                    
+                    <Button Grid.Column="1" 
+                           Content="+ ДОБАВИТЬ АППАРАТ" 
+                           Background="#3498db" 
+                           Foreground="White" 
+                           Padding="16,10" 
+                           CornerRadius="6"
+                           FontWeight="SemiBold"
+                           Click="ShowAddMachineForm"/>
+                </Grid>
+            </Border>
+
+            <!-- Панель управления -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1" Padding="20">
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <!-- Количество строк -->
+                    <StackPanel Grid.Column="0" Spacing="5">
+                        <TextBlock Text="Строк на странице" FontSize="12" Foreground="#666"/>
+                        <ComboBox x:Name="PageSizeComboBox" Width="120" SelectedIndex="0"
+                                 Background="White" 
+                                 BorderBrush="#e1e5e9" 
+                                 Foreground="#2c3e50"
+                                 BorderThickness="1" 
+                                 CornerRadius="6"
+                                 Height="35"
+                                 SelectionChanged="PageSizeComboBox_SelectionChanged">
+                            <ComboBoxItem Content="10 строк"/>
+                            <ComboBoxItem Content="25 строк"/>
+                            <ComboBoxItem Content="50 строк"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <!-- Поиск -->
+                    <StackPanel Grid.Column="2" Spacing="5">
+                        <TextBlock Text="Поиск аппарата" FontSize="12" Foreground="#666"/>
+                        <TextBox x:Name="SearchTextBox" Watermark="Введите название..." 
+                                Background="White" 
+                                BorderBrush="#e1e5e9"
+                                BorderThickness="1" 
+                                CornerRadius="6"
+                                Height="35"
+                                Padding="10,0"
+                                TextChanged="SearchTextBox_TextChanged"/>
+                    </StackPanel>
+                    
+                    <!-- Фильтр по франчайзи -->
+                    <StackPanel Grid.Column="4" Spacing="5">
+                        <TextBlock Text="Франчайзи" FontSize="12" Foreground="#666"/>
+                        <ComboBox x:Name="FranchiseeFilter" Width="160" SelectedIndex="0"
+                                 Background="White" 
+                                 BorderBrush="#e1e5e9" 
+                                 Foreground="#2c3e50"
+                                 BorderThickness="1" 
+                                 CornerRadius="6"
+                                 Height="35"
+                                 SelectionChanged="FranchiseeFilter_SelectionChanged">
+                            <ComboBoxItem Content="Все франчайзи"/>
+                            <ComboBoxItem Content="ООО ВендоСервис"/>
+                            <ComboBoxItem Content="ИП Сидоров"/>
+                            <ComboBoxItem Content="Кофе-Мания"/>
+                        </ComboBox>
+                    </StackPanel>
+                    
+                    <!-- Кнопки экспорта -->
+                    <StackPanel Grid.Column="6" Spacing="5" VerticalAlignment="Bottom">
+                        <TextBlock Text="Экспорт данных" FontSize="12" Foreground="#666"/>
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Button Content="CSV" 
+                                   Background="#27ae60" 
+                                   Foreground="White" 
+                                   Padding="12,6" 
+                                   CornerRadius="4" 
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Click="ExportToCsv"/>
+                            <Button Content="PDF" 
+                                   Background="#e74c3c" 
+                                   Foreground="White" 
+                                   Padding="12,6" 
+                                   CornerRadius="4" 
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Click="ExportToPdf"/>
+                            <Button Content="HTML" 
+                                   Background="#3498db" 
+                                   Foreground="White" 
+                                   Padding="12,6" 
+                                   CornerRadius="4" 
+                                   FontSize="11"
+                                   FontWeight="SemiBold"
+                                   Click="ExportToHtml"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Таблица аппаратов -->
+            <Border Background="White" CornerRadius="12" BorderBrush="#e1e5e9" BorderThickness="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Пагинация сверху -->
+                    <Border Background="#f8f9fa" BorderBrush="#e1e5e9" BorderThickness="0,0,0,1" Padding="12" Grid.Row="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                                <TextBlock Text="Показано:" FontSize="12" Foreground="#666"/>
+                                <TextBlock x:Name="PaginationInfoText" Text="1-10 из 37" FontSize="12" Foreground="#2c3e50" FontWeight="SemiBold"/>
+                            </StackPanel>
+                            
+                            <TextBlock Grid.Column="1" 
+                                      Text="Список торговых аппаратов" 
+                                      FontSize="13" 
+                                      Foreground="#5d6d7e"
+                                      FontWeight="SemiBold"
+                                      HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                            
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="5">
+                                <Button Content="‹" 
+                                       Background="Transparent" 
+                                       Foreground="#5d6d7e"
+                                       Padding="8,4" 
+                                       CornerRadius="4" 
+                                       FontSize="12"
+                                       Click="PrevPageButton_Click"/>
+                                <Button Content="›" 
+                                       Background="Transparent" 
+                                       Foreground="#5d6d7e"
+                                       Padding="8,4" 
+                                       CornerRadius="4" 
+                                       FontSize="12"
+                                       Click="NextPageButton_Click"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Заголовки таблицы -->
+                    <Border Background="#f8f9fa" BorderBrush="#e1e5e9" BorderThickness="0,0,0,1" Padding="16" Grid.Row="0">
+                        <Grid ColumnDefinitions="60,120,180,120,150,120,100,80">
+                            <TextBlock Grid.Column="0" Text="ID" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="1" Text="Название" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="2" Text="Местоположение" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="3" Text="Модель" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="4" Text="Франчайзи" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="5" Text="Модем" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="6" Text="Статус" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                            <TextBlock Grid.Column="7" Text="Действия" FontSize="13" Foreground="#5d6d7e" FontWeight="SemiBold"/>
+                        </Grid>
+                    </Border>
+                    
+                    <!-- Данные таблицы -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" MaxHeight="500">
+                        <StackPanel x:Name="MachinesContainer" Spacing="0">
+                            <!-- Данные будут добавляться динамически -->
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Подвал таблицы -->
+                    <Border Grid.Row="2" Background="#f8f9fa" BorderBrush="#e1e5e9" BorderThickness="0,1,0,0" Padding="12">
+                        <TextBlock Text="* Модем со значением -1 означает, что аппарат отвязан от модема" 
+                                  FontSize="11" 
+                                  Foreground="#7f8c8d"
+                                  FontStyle="Italic"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Пагинация снизу -->
+            <Border Background="White" CornerRadius="8" BorderBrush="#e1e5e9" BorderThickness="1" Padding="16">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+                    <Button x:Name="PrevPageButton" Content="← Назад" 
+                           Background="Transparent" 
+                           Foreground="#5d6d7e" 
+                           Padding="12,6" 
+                           CornerRadius="4" 
+                           BorderThickness="1" 
+                           BorderBrush="#e1e5e9"
+                           Click="PrevPageButton_Click"/>
+                    <TextBlock x:Name="PageInfoText" Text="Страница 1 из 4" 
+                              VerticalAlignment="Center" 
+                              FontSize="13" 
+                              Foreground="#5d6d7e"
+                              FontWeight="SemiBold"/>
+                    <Button x:Name="NextPageButton" Content="Вперед →" 
+                           Background="Transparent" 
+                           Foreground="#5d6d7e" 
+                           Padding="12,6" 
+                           CornerRadius="4" 
+                           BorderThickness="1" 
+                           BorderBrush="#e1e5e9"
+                           Click="NextPageButton_Click"/>
+                </StackPanel>
+            </Border>
+            
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
